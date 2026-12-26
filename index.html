@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>RGSoria's Solutions — El Club de los Emprendedores</title>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100vw; min-height: 100vh; overflow-x: hidden;
+      font-family: 'Outfit', 'Segoe UI', sans-serif;
+      background: radial-gradient(circle at 50% 0%, #13223a 0%, #0a1424 60%);
+      color: #fff; user-select: none; -webkit-user-select: none;
+    }
+
+    .hub {
+      max-width: 480px; margin: 0 auto; padding: 32px 20px 48px;
+      display: flex; flex-direction: column; align-items: center; gap: 24px;
+      min-height: 100vh;
+    }
+
+    .hub-logo {
+      width: 120px; height: 120px; border-radius: 50%;
+      background: #0e1525; border: 2px solid rgba(255,140,26,0.5);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem; box-shadow: 0 0 32px rgba(255,140,26,0.25);
+      overflow: hidden;
+    }
+    .hub-logo img { width: 100%; height: 100%; object-fit: cover; }
+
+    .hub-serie {
+      font-family: monospace; font-size: 0.75rem; color: #ffb74d;
+      letter-spacing: 4px; text-transform: uppercase; font-weight: 800;
+      text-align: center;
+    }
+
+    .hub-titulo {
+      font-size: 1.8rem; font-weight: 900; text-transform: uppercase;
+      text-align: center; line-height: 1.1;
+      text-shadow: 0 0 12px rgba(255,140,26,0.3);
+    }
+
+    .hub-sub {
+      font-size: 0.85rem; color: #8a99ad; font-style: italic;
+      text-align: center; margin-top: -8px;
+    }
+
+    .hub-juegos {
+      width: 100%; display: flex; flex-direction: column; gap: 14px;
+    }
+
+    .hub-juego {
+      display: flex; align-items: center; gap: 14px;
+      background: rgba(19,34,58,0.75);
+      border: 1px solid rgba(255,140,26,0.3);
+      border-radius: 16px; padding: 16px 18px;
+      text-decoration: none; color: #fff;
+      transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+    .hub-juego:hover {
+      border-color: #ff8c1a;
+      box-shadow: 0 0 24px rgba(255,140,26,0.25);
+      transform: translateY(-2px);
+    }
+    .hub-juego:active { transform: scale(0.97); }
+
+    .hub-juego-emoji {
+      font-size: 2rem; width: 56px; height: 56px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(255,140,26,0.12); border-radius: 14px;
+    }
+    .hub-juego-info { flex: 1; min-width: 0; }
+    .hub-juego-nombre {
+      font-size: 1.05rem; font-weight: 900; text-transform: uppercase;
+      letter-spacing: 0.5px; margin-bottom: 2px;
+    }
+    .hub-juego-desc {
+      font-size: 0.75rem; color: #8a99ad;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .hub-juego-flecha {
+      font-size: 1.4rem; color: #ff8c1a; flex-shrink: 0;
+    }
+
+    .hub-footer {
+      margin-top: auto; padding-top: 24px;
+      font-family: monospace; font-size: 0.68rem; color: #8a99ad;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="hub">
+  <div class="hub-logo" id="hub-logo">🎮</div>
+  <div class="hub-serie">El Club de los Emprendedores</div>
+  <div class="hub-titulo">RGSoria's Solutions</div>
+  <div class="hub-sub">Elige tu juego y demuestra lo que sabes</div>
+
+  <div class="hub-juegos">
+
+    <a class="hub-juego" href="https://t.me/BinariasRGSbot/binarias">
+      <div class="hub-juego-emoji">📈</div>
+      <div class="hub-juego-info">
+        <div class="hub-juego-nombre">Binarias RGS</div>
+        <div class="hub-juego-desc">Predice la tendencia del mercado</div>
+      </div>
+      <div class="hub-juego-flecha">›</div>
+    </a>
+
+    <a class="hub-juego" href="https://desarrolladorgsoria.github.io/RGS-TRADER/">
+      <div class="hub-juego-emoji">📊</div>
+      <div class="hub-juego-info">
+        <div class="hub-juego-nombre">RGS Trader</div>
+        <div class="hub-juego-desc">Observa el gráfico y anticipa</div>
+      </div>
+      <div class="hub-juego-flecha">›</div>
+    </a>
+
+    <a class="hub-juego" href="https://desarrolladorgsoria.github.io/RGS-PIEDRA-PAPEL-TIJERAS/">
+      <div class="hub-juego-emoji">🪨</div>
+      <div class="hub-juego-info">
+        <div class="hub-juego-nombre">Piedra, Papel o Tijeras</div>
+        <div class="hub-juego-desc">Tú contra la IA</div>
+      </div>
+      <div class="hub-juego-flecha">›</div>
+    </a>
+
+  </div>
+
+  <div class="hub-footer">
+    <strong>RGSoria's Solutions</strong> · Powered by Telegram
+  </div>
+</div>
+
+<script>
+  (function () {
+    'use strict';
+
+    /* Init Telegram */
+    try {
+      if (window.Telegram && window.Telegram.WebApp) {
+        window.Telegram.WebApp.ready();
+        window.Telegram.WebApp.expand();
+      }
+    } catch (e) {}
+
+    /* Logo desde imgdb (opcional). Si no está, queda el emoji 🎮 */
+    if (window.indexedDB) {
+      try {
+        const req = indexedDB.open('rgs_imgdb', 1);
+        req.onsuccess = function (e) {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains('imagenes')) return;
+          const tx = db.transaction('imagenes', 'readonly');
+          const get = tx.objectStore('imagenes').get('logo');
+          get.onsuccess = function (ev) {
+            const r = ev.target.result;
+            if (r && r.base64) {
+              const logo = document.getElementById('hub-logo');
+              logo.innerHTML = '<img src="' + r.base64 + '" alt="RGS">';
+            }
+          };
+        };
+      } catch (e) {}
+    }
+  })();
+</script>
+</body>
+</html>
